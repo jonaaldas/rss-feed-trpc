@@ -17,7 +17,9 @@
   "scripts": {
     "dev-server": "cd packages/server && bun run dev",
     "dev-client": "cd packages/react && bun run dev",
-    "dev": "concurrently --kill-others \"bun run dev-server\" \"bun run dev-client\""
+    "dev": "concurrently --kill-others \"bun run dev-server\" \"bun run dev-client\"",
+    "build": "concurrently --kill-others \"cd packages/server && bun run build\" \"cd packages/react && bun run build\"",
+    "run-build-server": "cd packages/server && bun run start"
   },
   "dependencies": {
     "@heroui/theme": "^2.4.22",

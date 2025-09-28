@@ -2,6 +2,7 @@ import { defineEventHandler, readRawBody, setHeader } from "h3";
 import { appRouter } from "../../../trpc/router";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { collections, connectToDatabase } from "../../../libs/db/service";
+
 export default defineEventHandler(async (event) => {
   console.log("RUNNING from server/routes/trpc/[...].ts");
   await connectToDatabase();

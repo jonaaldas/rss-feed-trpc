@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FeedFeedIdRouteImport } from './routes/feed.$feedId'
+import { Route as FeedSlugArticleSlugRouteImport } from './routes/$feedSlug.$articleSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedFeedIdRoute = FeedFeedIdRouteImport.update({
+  id: '/feed/$feedId',
+  path: '/feed/$feedId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedSlugArticleSlugRoute = FeedSlugArticleSlugRouteImport.update({
+  id: '/$feedSlug/$articleSlug',
+  path: '/$feedSlug/$articleSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$feedSlug/$articleSlug': typeof FeedSlugArticleSlugRoute
+  '/feed/$feedId': typeof FeedFeedIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$feedSlug/$articleSlug': typeof FeedSlugArticleSlugRoute
+  '/feed/$feedId': typeof FeedFeedIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$feedSlug/$articleSlug': typeof FeedSlugArticleSlugRoute
+  '/feed/$feedId': typeof FeedFeedIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/$feedSlug/$articleSlug' | '/feed/$feedId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/$feedSlug/$articleSlug' | '/feed/$feedId'
+  id: '__root__' | '/' | '/$feedSlug/$articleSlug' | '/feed/$feedId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FeedSlugArticleSlugRoute: typeof FeedSlugArticleSlugRoute
+  FeedFeedIdRoute: typeof FeedFeedIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feed/$feedId': {
+      id: '/feed/$feedId'
+      path: '/feed/$feedId'
+      fullPath: '/feed/$feedId'
+      preLoaderRoute: typeof FeedFeedIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$feedSlug/$articleSlug': {
+      id: '/$feedSlug/$articleSlug'
+      path: '/$feedSlug/$articleSlug'
+      fullPath: '/$feedSlug/$articleSlug'
+      preLoaderRoute: typeof FeedSlugArticleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FeedSlugArticleSlugRoute: FeedSlugArticleSlugRoute,
+  FeedFeedIdRoute: FeedFeedIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

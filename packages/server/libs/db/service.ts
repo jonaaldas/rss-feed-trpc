@@ -1,3 +1,4 @@
+// @ts-nocheck
 // External Dependencies
 import * as mongoDB from "mongodb";
 // Global Variables

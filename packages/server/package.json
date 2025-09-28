@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "nitro build",
-    "dev": "nitro dev"
+    "dev": "nitro dev",
+    "start": "bun run ./.output/server/index.mjs"
   },
   "devDependencies": {
     "h3": "^1.15.4",
@@ -11,6 +12,7 @@
   },
   "dependencies": {
     "@trpc/server": "^11.6.0",
+    "@types/node": "^24.5.2",
     "mongodb": "^6.20.0",
     "ofetch": "^1.4.1",
     "rss-parser": "^3.13.0",

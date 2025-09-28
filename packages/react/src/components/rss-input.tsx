@@ -1,7 +1,7 @@
 // import { useState } from "react";
-import { Input } from "./ui/input";
+// import { Input } from "./ui/input";
 // import { trpc } from "../../utils/trpc";
-import { Button } from "./ui/button";
+// import { Button } from "./ui/button";
 
 export default function RssInput() {
     // const [rssFeedUrl, setRssFeedUrl] = useState("");
@@ -17,7 +17,8 @@ export default function RssInput() {
     // console.log(res.data);
 
   return <div>
-    <Input type="text" placeholder="Enter RSS feed URL" value={rssFeedUrl} onChange={(e) => setRssFeedUrl(e.target.value)} />
-    <Button onClick={() => res.mutate(rssFeedUrl)}>Fetch</Button>
+    {/* <Input type="text" placeholder="Enter RSS feed URL" value={rssFeedUrl} onChange={(e) => setRssFeedUrl(e.target.value)} />
+    <Button onClick={() => res.mutate(rssFeedUrl)}>Fetch</Button> */}
+    HI
   </div>;
 }

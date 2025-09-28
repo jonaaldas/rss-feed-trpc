@@ -2,9 +2,8 @@ import { initTRPC } from "@trpc/server";
 import { fetchRssFeed } from "../utils/fetch-rss-feed";
 import { z } from "zod";
 import { collections } from "../libs/db/service";
-import { H3Event } from "h3";
 
-export const createContext = async (opts: H3Event) => {
+export const createContext = async () => {
   return {
     collections,
   };
