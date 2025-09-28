@@ -18,6 +18,7 @@
     "dev-server": "cd packages/server && bun run dev",
     "dev-client": "cd packages/react && bun run dev",
     "dev": "concurrently --kill-others \"bun run dev-server\" \"bun run dev-client\"",
+    "install": "concurrently \"cd packages/server && bun i\" \"cd packages/react && bun i\"",
     "build": "concurrently \"cd packages/server && bun run build\" \"cd packages/react && bun run build\"",
     "start": "cd packages/server && bun run start"
   },
