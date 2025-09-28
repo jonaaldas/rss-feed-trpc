@@ -14,4 +14,10 @@ export default defineNitroConfig({
       },
     ],
   },
+  publicAssets: [
+    {
+      dir: "../dist/react",
+      maxAge: 60 * 60 * 24 * 365,
+    },
+  ],
 });
