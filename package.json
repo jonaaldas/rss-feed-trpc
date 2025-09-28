@@ -19,7 +19,7 @@
     "dev-client": "cd packages/react && bun run dev",
     "dev": "concurrently --kill-others \"bun run dev-server\" \"bun run dev-client\"",
     "build": "concurrently \"cd packages/server && bun run build\" \"cd packages/react && bun run build\"",
-    "run-build-server": "cd packages/server && bun run start"
+    "start": "cd packages/server && bun run start"
   },
   "dependencies": {
     "@heroui/theme": "^2.4.22",
@@ -27,6 +27,6 @@
     "@trpc/react-query": "^11.0.0-rc.638",
     "@trpc/server": "^11.0.0",
     "ofetch": "^1.4.1",
-    "trpc-nitro-adapter": "^0.7.3"
+    "trpc-nitro-adapter-v11": "^0.8.0-beta.1"
   }
 }
